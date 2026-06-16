@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: sample-app-project
+  namespace: argocd
+spec:
+  description: "Project for GHE automated deployments"
+  
+  # Allow applications to deploy to any namespace
+  destinations:
+    - namespace: "sample-app"
+      server: "https://kubernetes.default.svc"
+
+  # Source repositories that this project is allowed to pull manifests from
+  sourceRepos:
+    - "*"
+
+  # Allow deployment of all Kubernetes cluster-scoped and namespace-scoped resources
+  clusterResourceWhitelist:
+    - group: "*"
+      kind: "*"
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"

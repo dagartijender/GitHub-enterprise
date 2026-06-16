@@ -1,0 +1,43 @@
+replicaCount: 2
+
+image:
+  # This registry and repo will be updated dynamically during GHA workflow runs.
+  registry: your-jfrog-instance.jfrog.io
+  repository: docker-local/sample-app
+  tag: 1.0.0
+  pullPolicy: IfNotPresent
+
+# Image pull secret created by Terraform for JFrog Artifactory login
+imagePullSecrets:
+  - name: jfrog-registry-credentials
+
+nameOverride: ""
+fullnameOverride: ""
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: false
+  className: "nginx"
+  annotations: {}
+  hosts:
+    - host: chart-example.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+
+resources:
+  limits:
+    cpu: 200m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

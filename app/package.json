@@ -1,0 +1,16 @@
+{
+  "name": "github-aks-pipeline-app",
+  "version": "1.0.0",
+  "description": "Sample application for GitHub Enterprise, JFrog, AKS, and Argo CD GitOps pipeline",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "private": true
+}
